@@ -1,4 +1,4 @@
-# Welcome to the libcsvr wiki!
+# Welcome to the libcsvr!
 
 This project is still in progress.
 
