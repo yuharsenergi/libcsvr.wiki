@@ -5,4 +5,4 @@ This project is still in progress.
 
 ***
 
-## © Ergi, 2022
+**© Ergi, 2022**
