@@ -1,0 +1,17 @@
+# Thanks to :
+
+* [TCP Client Server Implementation in C](https://www.geeksforgeeks.org/tcp-server-client-implementation-in-c/)
+* [The GNU C Library Reference Manual](https://www.gnu.org/software/libc/manual/html_node/index.html#SEC_Contents)
+* [listen (2) - Linux Programmer's Manual ](https://man7.org/linux/man-pages/man2/listen.2.html)
+* [send (2) - Linux Programmer's Manual](https://man7.org/linux/man-pages/man2/send.2.html)
+* [setsockopt (3P) - POSIX Programmer's Manual](https://man7.org/linux/man-pages/man3/setsockopt.3p.html)
+* [setsockopt (3) - Linux Man Page](https://linux.die.net/man/3/setsockopt)
+* [getsockopot (3P) - POSIX Programmer's Manual](https://man7.org/linux/man-pages/man3/getsockopt.3p.html)
+* [When is TCP option SO_LINGER (0) required?](https://stackoverflow.com/questions/3757289/when-is-tcp-option-so-linger-0-required)
+* [fcntl(2) - Linux Programmer's Manual](https://man7.org/linux/man-pages/man2/fcntl.2.html) 
+* [RFC 2818 - HTTP over TLS](https://www.rfc-editor.org/rfc/rfc2818)
+* [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+* [HTTP - MDN Web docs](https://developer.mozilla.org/en-US/docs/Web/HTTP)
+* [HTTP response status codes - by Mozilla](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+* [A Typical HTTP Session](https://developer.mozilla.org/en-US/docs/Web/HTTP/Session)
+* [Asynchronous Routines for C](https://hackaday.com/2019/09/24/asynchronous-routines-for-c/)
