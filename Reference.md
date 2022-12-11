@@ -15,3 +15,4 @@
 * [HTTP response status codes - by Mozilla](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 * [A Typical HTTP Session](https://developer.mozilla.org/en-US/docs/Web/HTTP/Session)
 * [Asynchronous Routines for C](https://hackaday.com/2019/09/24/asynchronous-routines-for-c/)
+* [OpenSSL Server Client Implementation](https://aticleworld.com/ssl-server-client-using-openssl-in-c/)
