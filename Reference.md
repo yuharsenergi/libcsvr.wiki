@@ -17,3 +17,4 @@
 * [Asynchronous Routines for C](https://hackaday.com/2019/09/24/asynchronous-routines-for-c/)
 * [OpenSSL Server Client Implementation](https://aticleworld.com/ssl-server-client-using-openssl-in-c/)
 * [CURL HTTPS Connection](https://www.baeldung.com/linux/curl-https-connection)
+* [Support OpenSSL < 1.1.0](https://github.com/allinurl/goaccess/commit/1d928a362235bb1387aa51133110179b42b51e32)
