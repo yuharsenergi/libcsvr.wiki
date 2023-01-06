@@ -1,4 +1,50 @@
-# A. Asyncronous Manual Usage
+# A. Synchronous Manual Usage
+## 1. Initialize libcsvr object
+
+To initialize the server, we must call this function by passing the port which we want to use :
+```
+csvrServer_t *server = csvrInit(port);
+```
+The returned `server` pointer will be use for libcsvr internal procedure to accept socket, checking user server configuration, path, etc.
+The `server` pointer must be freed by calling `csvrShutdown(server);` after the application finish / user want to stop the server.
+
+## 2. Retrieving the Data
+
+To read the incoming data, you can call this function by passing the `server` and `(csvrRequest_t*)request` object : 
+```
+csvrRead(server, request);
+```
+This function will read any incoming request in the opened socket, and parse them into `csvrRequest_t*` data structure.  
+* The full payload will be dumped into `request->content` variable.  
+* The header payload will be dumped into `request->header` variable.  
+* The body payload will be dumped into `request->message` variable if the request is POST type.
+You can create your own thread(s) before calling the `csvrJoin()` function and join your own thread(s) after calling this function.
+
+## 3. Sending response
+To send the response, set the response first by calling this by passing the `csvrResponse_t*` object pointer as first argument, and the response payload in the 2nd argument :
+```
+csvrAddContent(response, "{\"status\":\"OK\"}");
+```
+Then, send the response by calling this by passing the `(csvrRequest_t*)request` and `(csvrResponse_t*)response` object :
+```
+csvrSendResponse(request, response);
+```
+
+4. Finishing client session after read
+To finish the client session after point (3) above finish, just simply call this function : 
+```
+csvrReadFinish(request, response);
+```
+
+## 4. Shutdown the server
+
+To stop the server, you can simply call this function by passing the `server` object : 
+```
+csvrShutdown(server);
+```
+For detail, you can see the synchronous example source. 
+
+# B. Asynchronous Manual Usage
 ## 1. Initialize libcsvr object
 
 To start the server, we must call this function by passing the port which we want to use :
@@ -42,3 +88,5 @@ To stop the server, you can simply call this function by passing the `server` ob
 ```
 csvrShutdown(server);
 ```
+
+For detail, you can see the asynchronous example source.
