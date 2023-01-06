@@ -1,7 +1,9 @@
 # Welcome to the libcsvr!
 
-This project is still in progress.  
-See the [README.md](https://github.com/yuharsenergi/libcsvr/blob/master/README.md) file for more information.
+Hi ! Thank you for visiting.  
+I haven't added any release yet cause I am currently working in this project by now.  
+But feel free to learn, and test this library.  
+See compilation guide and user manual section for more information.
 
 ***
 
