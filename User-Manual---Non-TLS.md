@@ -1,5 +1,5 @@
 # 1. Synchronous Manual Usage
-Simple usage example :
+Simple usage example (main) :
 ```
 /* Preparing resource */
 csvrResponse_t *response = NULL;
@@ -62,44 +62,69 @@ csvrShutdown(server);
 ```
 This function will close the server main socket descriptor, and release all allocated memory that has been used by libcsvr runtime process.
 
-_Please see the [Synchronous (non TLS) Example](https://github.com/yuharsenergi/libcsvr/tree/master/example/syncronous) section._
+_Please see the [Synchronous (non TLS) Example](https://github.com/yuharsenergi/libcsvr/tree/master/example/syncronous) section for details._
 
 ***
 
 # 2. Asynchronous Manual Usage
-Simple usage example :
+Simple usage example (main) :
 ```
-/* Preparing resource */
-csvrResponse_t *response = NULL;
-csvrRequest_t *request = NULL;
-response = calloc(1, sizeof(csvrResponse_t));
-request  = calloc(1, sizeof(csvrRequest_t));
-
-/* section 1.1 */
+/* section 2.1 */
 csvrServer_t *server = NULL;
 server = csvrInit(PORT);
 
-/* section 1.2 */
-csvrRead(server, request);
+/* section 2.2 */
+userConfig_t *userConfig = NULL;
+userConfig = calloc(1,sizeof(userConfig_t));
 
-/* section 1.3 */
-csvrAddContent(response, "{\"status\":\"OK\"}");
-csvrSendResponse(request, response);
-csvrReadFinish(request, response);
+csvrAddPath(server, "/", csvrTypePost, callbackFunction, userConfig);
+csvrAddPath(server, "/", csvrTypeGet, callbackFunction, userConfig);
 
-/* section 1.4 */
+/* section 2.3 */
+csvrServerStart(server);
+
+/* section 2.3.1 */
+csvrJoin(server);
+
+/* section 2.5 */
 csvrShutdown(server);
 
-/* Releasing resourse */
-free(request);
-free(response);
+/* releasing resource */
+free(userConfig);
 ```
+
+Simple callback function example :
+```
+/* section 2.4 */
+void *handlerRequest(csvrRequest_t *request, void *userData)
+{
+    /* user can use their configuration by casting like this , example */
+    userConfig_t *config = (userConfig_t*)userData;
+    
+    /* preparing resource */
+    csvrResponse_t *response = NULL;
+    response = calloc(1, sizeof(csvrResponse_t));
+    
+    /* section 2.4.1 */
+    csvrAddContent(response, "{\"id\":%d,\"request\":%s}", session,request->content ? request->content : "\"\"");
+    csvrSendResponse(request, &response);
+    csvrReadFinish(request, response);
+    
+    /* releasing resource */
+    free(response);
+
+    /* the returned value of the callback function is being ignored by libcsvr */
+    return NULL;
+}
+```
+
 ## 2.1. Server Initialize
 ```
 csvrServer_t *server = NULL;
 server = csvrInit(PORT);
 ```
 To initialize the server, we must call the `csvrInit()` function first by passing the port number which we want to use. Then, during a successful operation inside `csvrInit()`, it will return an allocated `csvrServer_t*` object structure pointer which will be used for csvr runtime process.
+
 ## 2.2. Initializing URI Path
 The user can set its own URL path by calling `csvrAddPath()` function. It needs 5 arguments as explained below : 
 * 1st argument is the `server` pointer that has been initialized with `csvrInit()`.
@@ -126,6 +151,7 @@ To start the server asynchronous mode, simply calling this function by passing t
 ```
 csvrServerStart(server);
 ```
+### 2.3.1. Threads blocking
 This function will spawn a new threads and initialize any POSIX signal handler SIGINT and SIGTERM. So, in order to libcsvr keep running, the user must call the `csvrJoin(server);` if the `csvrServerStart()` returns `csvrSuccess`. If the user has its other different business logic, then the user can spawn another threads before calling `csvrJoin()` function.
 
 ## 2.4. URI Callback Function
@@ -140,4 +166,4 @@ csvrShutdown(server);
 ```
 This function will close the server main socket descriptor, and release all allocated memory that has been used by libcsvr runtime process.  
 
-_Please see the [Asynchronous (non TLS) Example](https://github.com/yuharsenergi/libcsvr/tree/master/example/asyncronous) section._
+_Please see the [Asynchronous (non TLS) Example](https://github.com/yuharsenergi/libcsvr/tree/master/example/asyncronous) section for details._
