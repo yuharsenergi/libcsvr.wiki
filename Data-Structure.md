@@ -1,4 +1,9 @@
 # 1. csvrServer_t 
+This structure will be used for libcsvr runtime process. The structure is explained below :
+* The server main socket descriptor will be saved in the `(int)server->sockfd`.
+* The server name will be defined in the `(char*)server->serverName` pointer. The default server name is `libcsvr-X.X` as `X.X` is current libcsvr verion. The user can change this server name manually by calling `csvrSetCustomServerName(server, "your-server-name")` function. The function accepts va_list type argument.
+* The server port will be saved in the `server->port` as `uint16_t` variable.
+* The `server->path` is a `struct csvrPathUrl_t *` linked list type object structure which will be used if the user starts the server as asynchronous type server. The user can define its own URI path by calling `csvrAddPath()` function. In synchronous mode, this variable means nothing.
 
 # 2. csvrRequest_t 
 This structure will be used to dumped the incoming HTTP request payload.  
