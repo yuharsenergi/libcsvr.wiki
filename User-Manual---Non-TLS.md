@@ -1,18 +1,18 @@
-# A. Synchronous Manual Usage
+# 1. Synchronous Manual Usage
 
-## 1. Server Initialize
-## 2. Receiving Data
-## 3. Sending Response
-## 4. Shutdown Server
+## 1.1. Server Initialize
+## 1.2. Receiving Data
+## 1.3. Sending Response
+## 1.4. Shutdown Server
 
 _Please see the [Synchronous (non TLS) Example](https://github.com/yuharsenergi/libcsvr/tree/master/example/syncronous) section._
 
-# B. Asynchronous Manual Usage
+# 2. Asynchronous Manual Usage
 
-## 1. Server Initialize
-## 2. Initializing URI Path
-## 3. Starting Server
-## 4. URI Callback Function
-## 5. Shutdown Server
+## 2.1. Server Initialize
+## 2.2. Initializing URI Path
+## 2.3. Starting Server
+## 2.4. URI Callback Function
+## 2.5. Shutdown Server
 
 _Please see the [Asynchronous (non TLS) Example](https://github.com/yuharsenergi/libcsvr/tree/master/example/asyncronous) section._
