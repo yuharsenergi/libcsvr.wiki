@@ -25,7 +25,7 @@ csvrAddContent(response, "{\"status\":\"OK\"}");
 csvrSendResponse(request, response);
 /* Tell the libcsvr to finish the session */
 csvrReadFinish(request, response);
-``
+```
 ## 1.4. Shutdown Server
 The server can be stopped by calling this function by passing `server` which has been initialized with `csvrInit()` :
 ```
