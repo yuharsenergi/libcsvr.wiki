@@ -1,4 +1,31 @@
 # 1. Synchronous Manual Usage
+Simple usage example :
+```
+/* Preparing resource */
+csvrResponse_t *response = NULL;
+csvrRequest_t *request = NULL;
+response = calloc(1, sizeof(csvrResponse_t));
+request  = calloc(1, sizeof(csvrRequest_t));
+
+/* section 1.1 */
+csvrServer_t *server = NULL;
+server = csvrInit(PORT);
+
+/* section 1.2 */
+csvrRead(server, request);
+
+/* section 1.3 */
+csvrAddContent(response, "{\"status\":\"OK\"}");
+csvrSendResponse(request, response);
+csvrReadFinish(request, response);
+
+/* section 1.4 */
+csvrShutdown(server);
+
+/* Releasing resourse */
+free(request);
+free(response);
+```
 
 ## 1.1. Server Initialize
 ```
@@ -16,8 +43,9 @@ To get any incoming request, we can call the `csvrRead()` functions by passing t
 csvrRead(server, request);
 ```
 See the `csvrRequest_t` data structure page for details.
+
 ## 1.3. Sending Response
-After receiving the request, the user can send the response by doing this : 
+After receiving the request, the user can send the response by doing this, (example) : 
 ```
 /* Set the response payload */
 csvrAddContent(response, "{\"status\":\"OK\"}");
@@ -25,6 +53,7 @@ csvrAddContent(response, "{\"status\":\"OK\"}");
 csvrSendResponse(request, response);
 /* Tell the libcsvr to finish the session */
 csvrReadFinish(request, response);
+
 ```
 ## 1.4. Shutdown Server
 The server can be stopped by calling this function by passing `server` which has been initialized with `csvrInit()` :
@@ -38,7 +67,33 @@ _Please see the [Synchronous (non TLS) Example](https://github.com/yuharsenergi/
 ***
 
 # 2. Asynchronous Manual Usage
+Simple usage example :
+```
+/* Preparing resource */
+csvrResponse_t *response = NULL;
+csvrRequest_t *request = NULL;
+response = calloc(1, sizeof(csvrResponse_t));
+request  = calloc(1, sizeof(csvrRequest_t));
 
+/* section 1.1 */
+csvrServer_t *server = NULL;
+server = csvrInit(PORT);
+
+/* section 1.2 */
+csvrRead(server, request);
+
+/* section 1.3 */
+csvrAddContent(response, "{\"status\":\"OK\"}");
+csvrSendResponse(request, response);
+csvrReadFinish(request, response);
+
+/* section 1.4 */
+csvrShutdown(server);
+
+/* Releasing resourse */
+free(request);
+free(response);
+```
 ## 2.1. Server Initialize
 ```
 csvrServer_t *server = NULL;
@@ -55,20 +110,29 @@ The user can set its own URL path by calling `csvrAddPath()` function. It needs 
 
 For example, below is two times calling `csvrAddPath()` function for defining path "/" with POST and GET type : 
 ```
+/* For example we want to pass our configuration to the callback function */
+userConfig_t *userConfig = NULL;
+userConfig = calloc(1,sizeof(userConfig_t));
+
 /* Set path '/' with POST type */
-userStructure_t *example;
-example = calloc(1,sizeof(userStructure_t));
-csvrAddPath(server, "/", csvrTypePost, callbackFunction, (void*)&example);
+csvrAddPath(server, "/", csvrTypePost, callbackFunction, userConfig);
 
 /* Set path '/' with GET type */
-userConfig_t *config;
-config = calloc(1,sizeof(userConfig_t));
-csvrAddPath(server, "/", csvrTypeGet, callbackFunction, (void*)config);
+csvrAddPath(server, "/", csvrTypeGet, callbackFunction, userConfig);
 ```
 
 ## 2.3. Starting Server
+To start the server asynchronous mode, simply calling this function by passing the `(csvrServert_t*)server` object structure : 
+```
+csvrServerStart(server);
+```
+This function will spawn a new threads and initialize any POSIX signal handler SIGINT and SIGTERM. So, in order to libcsvr keep running, the user must call the `csvrJoin(server);` if the `csvrServerStart()` returns `csvrSuccess`. If the user has its other different business logic, then the user can spawn another threads before calling `csvrJoin()` function.
 
 ## 2.4. URI Callback Function
+This callback function will be used by libcsvr to do the user business logic after the desired request in the defined path with the pair callback function is received by libcsvr.
+### 2.4.1. Sending response
+The user then can send the request response by doing the same step in section [1.3. Sending Response](##13-sending-response) above
+
 ## 2.5. Shutdown Server
 The server can be stopped by calling this function by passing `server` which has been initialized with `csvrInit()` :
 ```
