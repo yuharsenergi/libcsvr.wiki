@@ -96,7 +96,7 @@ free(userConfig);
 Simple callback function example :
 ```
 /* section 2.4 */
-void *handlerRequest(csvrRequest_t *request, void *userData)
+void *callbackFunction(csvrRequest_t *request, void *userData)
 {
     /* user can use their configuration by casting like this , example */
     userConfig_t *config = (userConfig_t*)userData;
