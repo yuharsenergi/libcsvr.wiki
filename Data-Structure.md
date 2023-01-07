@@ -1,7 +1,8 @@
 # 1. csvrServer_t 
-## 1.1. Usage
+## 1.1. Usage Example
 ```
-csvrServer_t *server;
+csvrServer_t *server = NULL;
+server = csvrInit(port);
 ```
 ## 1.2. Descriptions
 This structure will be used for libcsvr runtime process. The structure is explained below :
