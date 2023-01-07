@@ -32,13 +32,13 @@ free(response);
 csvrServer_t *server = NULL;
 server = csvrInit(PORT);
 ```
-To initialize the server, we must call the `csvrInit()` function first by passing the port number which we want to use. Then, during a successful operation inside `csvrInit()`, it will return an allocated `csvrServer_t*` object structure pointer which will be used for csvr runtime process.
+To initialize the server, the user must call the `csvrInit()` function first by passing the port number which the user want to use. Then, during a successful operation inside `csvrInit()`, it will return an allocated `csvrServer_t*` object structure pointer which will be used for csvr runtime process.
 
 ### 1.1.1. Runtime process
-After the initialization process success, the server is ready to receive any incoming data from the opened socket by calling `csvrRead()`. But, in order to keep the server running, the must create a while loop process to keep repeat the socket reading process open. Or, if you have any other process, just simply create the `csvrRead()` own threads process, and join with your other process in different threads.
+After the initialization process success, the server is ready to receive any incoming data from the opened socket by calling `csvrRead()`. But, in order to keep the server running, the user must create a while loop process to keep repeat the socket reading process open. Or, if you have any other process, just simply create the `csvrRead()` own threads process, and join with your other process in different threads. See the example directory for details.
  
 ## 1.2. Receiving Data
-To get any incoming request, we can call the `csvrRead()` functions by passing the `server` object which has been initialized using `csvrInit()` before and the `(csvrRequest_t *)request` structure pointer as the 2nd arguments :
+To get any incoming request, the user can call the `csvrRead()` functions by passing the `server` object which has been initialized using `csvrInit()` before and the `(csvrRequest_t *)request` structure pointer as the 2nd arguments :
 ```
 csvrRead(server, request);
 ```
@@ -123,7 +123,7 @@ void *handlerRequest(csvrRequest_t *request, void *userData)
 csvrServer_t *server = NULL;
 server = csvrInit(PORT);
 ```
-To initialize the server, we must call the `csvrInit()` function first by passing the port number which we want to use. Then, during a successful operation inside `csvrInit()`, it will return an allocated `csvrServer_t*` object structure pointer which will be used for csvr runtime process.
+To initialize the server, the user must call the `csvrInit()` function first by passing the port number which the user want to use. Then, during a successful operation inside `csvrInit()`, it will return an allocated `csvrServer_t*` object structure pointer which will be used for csvr runtime process.
 
 ## 2.2. Initializing URI Path
 The user can set its own URL path by calling `csvrAddPath()` function. It needs 5 arguments as explained below : 
@@ -135,7 +135,7 @@ The user can set its own URL path by calling `csvrAddPath()` function. It needs 
 
 For example, below is two times calling `csvrAddPath()` function for defining path "/" with POST and GET type : 
 ```
-/* For example we want to pass our configuration to the callback function */
+/* For example if the user want to pass our configuration to the callback function */
 userConfig_t *userConfig = NULL;
 userConfig = calloc(1,sizeof(userConfig_t));
 
