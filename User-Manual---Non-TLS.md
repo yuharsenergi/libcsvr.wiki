@@ -22,7 +22,7 @@ csvrReadFinish(request, response);
 /* section 1.4 */
 csvrShutdown(server);
 
-/* Releasing resourse */
+/* Releasing resource */
 free(request);
 free(response);
 ```
