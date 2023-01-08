@@ -5,10 +5,11 @@ I am currently working in this project by now.
 But feel free to learn, and test this library.  
 See [Compilation Guide](https://github.com/yuharsenergi/libcsvr/wiki/Compilation-Guide) and The User Manual page for more information.
 
-## Release Note
+## Reease Note
 
-### [v1.0.0](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.0)
+## [v1.0.0](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.0)
 Non TLS :
+This version can support :
 * HTTP version 1.0 and 1.1
 * Simple Request type GET, POST.
 * The running server can run synchronously or asynchronously. See the example for details.
