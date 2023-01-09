@@ -8,7 +8,14 @@ See [Compilation Guide](https://github.com/yuharsenergi/libcsvr/wiki/Compilation
 ## Documentation
 
 The full documentation is on the [libcsvr docsforge](https://libcsvr.docsforge.com/). But somehow, maybe, the server is down or not run again.  
-So, please kindly check the wiki page here.
+So, please kindly check the wiki page here :
+* [User Manual - Non TLS](https://github.com/yuharsenergi/libcsvr/wiki/User-Manual---Non-TLS).
+* [User Manual - With TLS](https://github.com/yuharsenergi/libcsvr/wiki/User-Manual---With-TLS).
+
+## Dependencies
+
+* autoconf
+* openssl (for TLS)
 
 ## Release Note
 
