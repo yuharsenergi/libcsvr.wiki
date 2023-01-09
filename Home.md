@@ -5,6 +5,11 @@ I am currently working in this project by now.
 But feel free to learn, and test this library.  
 See [Compilation Guide](https://github.com/yuharsenergi/libcsvr/wiki/Compilation-Guide) and The User Manual page for more information.
 
+## Documentation
+
+The full documentation is on the [libcsvr docsforge](https://libcsvr.docsforge.com/). But somehow, maybe, the server is down or not run again.  
+So, please kindly check the wiki page here.
+
 ## Release Note
 
 ## [v1.0.0](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.0)
