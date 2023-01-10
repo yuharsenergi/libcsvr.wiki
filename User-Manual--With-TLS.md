@@ -5,3 +5,7 @@ _Please see the [Synchronous TLS Example](https://github.com/yuharsenergi/libcsv
 # B. Asynchronous Manual Usage
 
 _This section is under development._
+
+# C. Dependencies
+
+* openssl
