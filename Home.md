@@ -30,6 +30,11 @@ TLS mode :
 * Currently it only support synchronous process. See the example for details.
 * The TLS mode still under development.
 
+## In Progress Development
+
+### v1.0.1
+* Fixing issue during parsing header for different upper case or lower case character.
+* Fixing issue missing adding custom header into header payload during sending the HTTP request.
 ***
 
 **© Ergi, 2022**
