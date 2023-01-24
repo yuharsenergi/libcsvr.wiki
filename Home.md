@@ -19,7 +19,7 @@ So, please kindly check the wiki page here :
 
 ## Release Note
 
-## [v1.0.0](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.0)
+### [v1.0.0](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.0)
 Non TLS :
 This version can support :
 * HTTP version 1.0 and 1.1
