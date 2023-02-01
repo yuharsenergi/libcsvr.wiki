@@ -35,6 +35,7 @@ TLS mode :
 ### v1.0.1
 * Fixing issue during parsing header for different upper case or lower case character.
 * Fixing issue missing adding custom header into header payload during sending the HTTP request.
+* Add custom content type in header. Previously it hard-coded into `application/json`
 ***
 
 **© Ergi, 2022**
