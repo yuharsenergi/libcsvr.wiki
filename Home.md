@@ -5,6 +5,10 @@ I am currently working in this project by now.
 But feel free to learn, and test this library.  
 See [Compilation Guide](https://github.com/yuharsenergi/libcsvr/wiki/Compilation-Guide) and The User Manual page for more information.
 
+## Latest Release
+
+### [release-1.0.1](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.1)
+
 ## Documentation
 
 The full documentation is on the [libcsvr docsforge](https://libcsvr.docsforge.com/). But somehow, maybe, the server is down or not run again.  
@@ -30,12 +34,18 @@ TLS mode :
 * Currently it only support synchronous process. See the example for details.
 * The TLS mode still under development.
 
+### [v1.0.1](https://github.com/yuharsenergi/libcsvr/releases/tag/v1.0.1)
+Changes in this release :
+- Fixing issue during parsing header for different upper case or lower case character.
+- Fixing issue missing adding custom header into header payload during sending the HTTP request.
+- Add custom content type in header. Previously it hard-coded into `application/json`.
+- Add new parameter in `contentType` in `csvrAddContent` function to set the content-type dynamically. 
+- New function `csvrAddContentFromFile` to read content from file.
+***
+
 ## In Progress Development
 
-### v1.0.1
-* Fixing issue during parsing header for different upper case or lower case character.
-* Fixing issue missing adding custom header into header payload during sending the HTTP request.
-* Add custom content type in header. Previously it hard-coded into `application/json`
-***
+### v1.0.2
+Still checking the issue (if any).
 
 **© Ergi, 2022**
