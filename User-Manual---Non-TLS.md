@@ -15,7 +15,7 @@ server = csvrInit(PORT);
 csvrRead(server, request);
 
 /* section 1.3 */
-csvrAddContent(response, "{\"status\":\"OK\"}");
+csvrAddContent(response, applicationJson, "{\"status\":\"OK\"}");
 csvrSendResponse(request, response);
 csvrReadFinish(request, response);
 
@@ -48,7 +48,7 @@ See the `csvrRequest_t` data structure page for details.
 After receiving the request, the user can send the response by doing this, (example) : 
 ```
 /* Set the response payload */
-csvrAddContent(response, "{\"status\":\"OK\"}");
+csvrAddContent(response, applicationJson, "{\"status\":\"OK\"}");
 /* Tell the libcsvr to send the response */
 csvrSendResponse(request, response);
 /* Tell the libcsvr to finish the session */
@@ -106,7 +106,7 @@ void *callbackFunction(csvrRequest_t *request, void *userData)
     response = calloc(1, sizeof(csvrResponse_t));
     
     /* section 2.4.1 */
-    csvrAddContent(response, "{\"id\":%d,\"request\":%s}", session,request->content ? request->content : "\"\"");
+    csvrAddContent(response, applicationJson, "{\"id\":%d,\"request\":%s}", session,request->content ? request->content : "\"\"");
     csvrSendResponse(request, &response);
     csvrReadFinish(request, response);
     
