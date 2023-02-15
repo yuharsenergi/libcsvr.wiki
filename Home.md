@@ -46,6 +46,5 @@ Changes in this release :
 ## In Progress Development
 
 ### v1.0.2
-Still checking the issue (if any).
-
+* Got an issue when processing mote than 100 request with network delay/hiccup, then some of the request will be invalid.
 **© Ergi, 2022**
